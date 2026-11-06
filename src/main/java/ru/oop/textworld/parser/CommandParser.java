@@ -6,12 +6,28 @@ import ru.oop.textworld.command.InventoryCommand;
 import ru.oop.textworld.command.LookCommand;
 import ru.oop.textworld.command.MoveCommand;
 import ru.oop.textworld.command.TakeCommand;
+import ru.oop.textworld.command.UndoCommand;
+import ru.oop.textworld.command.UseCommand;
 import ru.oop.textworld.exception.InvalidCommandException;
 import ru.oop.textworld.model.Direction;
+import ru.oop.textworld.service.CommandHistory;
 
 import java.util.Locale;
 
 public class CommandParser {
+
+    private final CommandHistory history;
+
+    public CommandParser(CommandHistory history) {
+
+        if (history == null) {
+            throw new IllegalArgumentException(
+                    "История команд обязательна"
+            );
+        }
+
+        this.history = history;
+    }
 
     public Command parse(String input) {
 
@@ -35,7 +51,7 @@ public class CommandParser {
                         ? parts[1].trim()
                         : null;
 
-        // Преобразуем текстовую команду в объект паттерна Command
+        // Преобразуем введённый текст в конкретный объект Command
         return switch (commandName) {
 
             case "go" ->
@@ -59,11 +75,17 @@ public class CommandParser {
                             )
                     );
 
+            case "use" ->
+                    parseUseCommand(argument);
+
             case "look" ->
                     new LookCommand();
 
             case "inventory", "inv" ->
                     new InventoryCommand();
+
+            case "undo" ->
+                    new UndoCommand(history);
 
             default ->
                     throw new InvalidCommandException(
@@ -73,7 +95,37 @@ public class CommandParser {
         };
     }
 
-    private Direction parseDirection(String value) {
+    private Command parseUseCommand(
+            String argument) {
+
+        String value =
+                requireArgument(
+                        argument,
+                        "Укажите предмет и направление"
+                );
+
+        String[] parts =
+                value.split("\\s+", 2);
+
+        if (parts.length < 2) {
+            throw new InvalidCommandException(
+                    "Формат команды: use <предмет> <направление>"
+            );
+        }
+
+        String itemName = parts[0];
+
+        Direction direction =
+                parseDirection(parts[1]);
+
+        return new UseCommand(
+                itemName,
+                direction
+        );
+    }
+
+    private Direction parseDirection(
+            String value) {
 
         String direction =
                 requireArgument(

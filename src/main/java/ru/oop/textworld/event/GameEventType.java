@@ -7,5 +7,6 @@ public enum GameEventType {
     DOOR_UNLOCKED,
     LOOK,
     INVENTORY,
+    UNDO,
     VICTORY
 }
