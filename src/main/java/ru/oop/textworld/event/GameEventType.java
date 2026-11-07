@@ -8,5 +8,6 @@ public enum GameEventType {
     LOOK,
     INVENTORY,
     UNDO,
+    TRIGGERED,
     VICTORY
 }
