@@ -1,0 +1,24 @@
+# Стартовая комната
+START|hall
+
+# Комнаты
+ROOM|hall|Холл|Вы находитесь в старом холле
+ROOM|storage|Кладовая|Небольшая тёмная кладовая
+ROOM|treasure|Сокровищница|В центре комнаты находится древний артефакт
+
+# Предметы
+ITEM|old_key|Старый ключ|Небольшой ржавый ключ|TAKEABLE,KEY
+ITEM|artifact|Артефакт|Древний загадочный артефакт|TAKEABLE
+
+# Расположение предметов
+PLACE|old_key|hall
+PLACE|artifact|treasure
+
+# Выходы
+EXIT|hall|NORTH|storage|LOCKED|old_key
+EXIT|storage|SOUTH|hall|OPEN|
+EXIT|storage|EAST|treasure|OPEN|
+EXIT|treasure|WEST|storage|OPEN|
+
+# Условие победы
+VICTORY|treasure|artifact|Вы нашли древний артефакт. Победа!
