@@ -5,6 +5,9 @@ import java.util.EnumSet;
 import java.util.Objects;
 import java.util.Set;
 
+/**
+ * Игровой предмет с названием, описанием и набором признаков.
+ */
 public class Item {
 
     private final String id;
@@ -12,10 +15,19 @@ public class Item {
     private final String description;
     private final Set<ItemFeature> features;
 
-    public Item(String id,
-                String name,
-                String description,
-                Set<ItemFeature> features) {
+    /**
+     * Создаёт игровой предмет.
+     *
+     * @param id уникальный идентификатор предмета
+     * @param name название предмета
+     * @param description описание предмета
+     * @param features признаки предмета
+     */
+    public Item(
+            String id,
+            String name,
+            String description,
+            Set<ItemFeature> features) {
 
         if (id == null || id.isBlank()) {
             throw new IllegalArgumentException(
@@ -32,7 +44,9 @@ public class Item {
         this.id = id.trim();
         this.name = name.trim();
         this.description =
-                description == null ? "" : description.trim();
+                description == null
+                        ? ""
+                        : description.trim();
 
         if (features == null || features.isEmpty()) {
             this.features =
@@ -47,28 +61,55 @@ public class Item {
         }
     }
 
+    /**
+     * Возвращает идентификатор предмета.
+     *
+     * @return ID предмета
+     */
     public String getId() {
         return id;
     }
 
+    /**
+     * Возвращает название предмета.
+     *
+     * @return название предмета
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Возвращает описание предмета.
+     *
+     * @return описание предмета
+     */
     public String getDescription() {
         return description;
     }
 
+    /**
+     * Возвращает признаки предмета.
+     *
+     * @return неизменяемый набор признаков
+     */
     public Set<ItemFeature> getFeatures() {
         return features;
     }
 
+    /**
+     * Проверяет наличие указанного признака у предмета.
+     *
+     * @param feature проверяемый признак
+     * @return true, если предмет имеет этот признак
+     */
     public boolean hasFeature(ItemFeature feature) {
         return features.contains(feature);
     }
 
     @Override
     public boolean equals(Object object) {
+
         if (this == object) {
             return true;
         }

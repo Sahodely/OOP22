@@ -6,6 +6,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Содержит текущее состояние игрового мира.
+ */
 public class GameState {
 
     private final Map<String, Room> rooms =
@@ -19,6 +22,11 @@ public class GameState {
     private boolean finished;
     private boolean victory;
 
+    /**
+     * Создаёт состояние игры.
+     *
+     * @param player игрок
+     */
     public GameState(Player player) {
 
         if (player == null) {
@@ -30,6 +38,11 @@ public class GameState {
         this.player = player;
     }
 
+    /**
+     * Добавляет комнату в игровой мир.
+     *
+     * @param room комната
+     */
     public void addRoom(Room room) {
 
         if (room == null) {
@@ -46,28 +59,54 @@ public class GameState {
             );
         }
 
-        rooms.put(room.getId(), room);
+        rooms.put(
+                room.getId(),
+                room
+        );
     }
 
+    /**
+     * Возвращает комнату по ID.
+     *
+     * @param roomId ID комнаты
+     * @return комната или null
+     */
     public Room getRoom(String roomId) {
         return rooms.get(roomId);
     }
 
+    /**
+     * Возвращает комнату,
+     * в которой находится игрок.
+     *
+     * @return текущая комната игрока
+     */
     public Room getCurrentRoom() {
 
-        // Получаем комнату по текущему положению игрока
+        // Находим комнату по текущему ID игрока
         return rooms.get(
                 player.getCurrentRoomId()
         );
     }
 
+    /**
+     * Возвращает все комнаты мира.
+     *
+     * @return неизменяемая карта комнат
+     */
     public Map<String, Room> getRooms() {
         return Collections.unmodifiableMap(
                 rooms
         );
     }
 
-    public void addTrigger(Trigger trigger) {
+    /**
+     * Добавляет триггер в игру.
+     *
+     * @param trigger триггер
+     */
+    public void addTrigger(
+            Trigger trigger) {
 
         if (trigger == null) {
             throw new IllegalArgumentException(
@@ -78,32 +117,59 @@ public class GameState {
         triggers.add(trigger);
     }
 
+    /**
+     * Возвращает игровые триггеры.
+     *
+     * @return неизменяемый список триггеров
+     */
     public List<Trigger> getTriggers() {
         return Collections.unmodifiableList(
                 triggers
         );
     }
 
+    /**
+     * Возвращает игрока.
+     *
+     * @return игрок
+     */
     public Player getPlayer() {
         return player;
     }
 
+    /**
+     * Проверяет завершение игры.
+     *
+     * @return true, если игра завершена
+     */
     public boolean isFinished() {
         return finished;
     }
 
+    /**
+     * Проверяет, завершилась ли игра победой.
+     *
+     * @return true при победе
+     */
     public boolean isVictory() {
         return victory;
     }
 
+    /**
+     * Завершает игру победой.
+     */
     public void finishWithVictory() {
 
-        // Победный триггер переводит игру в завершённое состояние
+        // Сохраняем результат завершения игры
         finished = true;
         victory = true;
     }
 
+    /**
+     * Завершает игру без победы.
+     */
     public void finishWithoutVictory() {
+
         finished = true;
         victory = false;
     }
