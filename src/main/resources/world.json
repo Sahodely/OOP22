@@ -1,0 +1,89 @@
+{
+  "startRoomId": "hall",
+  "rooms": [
+    {
+      "id": "hall",
+      "name": "Холл",
+      "description": "Вы находитесь в старом холле",
+      "items": [
+        "old_key"
+      ],
+      "exits": {
+        "NORTH": {
+          "targetRoomId": "storage",
+          "locked": true,
+          "requiredKeyId": "old_key"
+        }
+      }
+    },
+    {
+      "id": "storage",
+      "name": "Кладовая",
+      "description": "Небольшая тёмная кладовая",
+      "items": [],
+      "exits": {
+        "SOUTH": {
+          "targetRoomId": "hall",
+          "locked": false,
+          "requiredKeyId": null
+        },
+        "EAST": {
+          "targetRoomId": "treasure",
+          "locked": false,
+          "requiredKeyId": null
+        }
+      }
+    },
+    {
+      "id": "treasure",
+      "name": "Сокровищница",
+      "description": "В центре комнаты находится древний артефакт",
+      "items": [
+        "artifact"
+      ],
+      "exits": {
+        "WEST": {
+          "targetRoomId": "storage",
+          "locked": false,
+          "requiredKeyId": null
+        }
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "old_key",
+      "name": "Старый ключ",
+      "description": "Небольшой ржавый ключ",
+      "features": [
+        "TAKEABLE",
+        "KEY"
+      ]
+    },
+    {
+      "id": "artifact",
+      "name": "Артефакт",
+      "description": "Древний загадочный артефакт",
+      "features": [
+        "TAKEABLE"
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "victory_treasure",
+      "conditions": [
+        {
+          "type": "CURRENT_ROOM",
+          "targetId": "treasure"
+        },
+        {
+          "type": "HAS_ITEM",
+          "targetId": "artifact"
+        }
+      ],
+      "message": "Вы нашли древний артефакт. Победа!",
+      "victory": true
+    }
+  ]
+}
