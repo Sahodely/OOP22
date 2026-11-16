@@ -3,7 +3,7 @@ package ru.oop.textworld;
 import ru.oop.textworld.command.Command;
 import ru.oop.textworld.event.GameEvent;
 import ru.oop.textworld.exception.GameException;
-import ru.oop.textworld.loader.TextWorldLoader;
+import ru.oop.textworld.loader.JsonWorldLoader;
 import ru.oop.textworld.model.GameState;
 import ru.oop.textworld.parser.CommandParser;
 import ru.oop.textworld.service.CommandHistory;
@@ -17,13 +17,13 @@ public class Main {
 
     public static void main(String[] args) {
 
-        TextWorldLoader loader =
-                new TextWorldLoader();
+        JsonWorldLoader loader =
+                new JsonWorldLoader();
 
         GameState state =
                 loader.load(
                         Path.of(
-                                "src/main/resources/world.txt"
+                                "src/main/resources/world.json"
                         )
                 );
 
