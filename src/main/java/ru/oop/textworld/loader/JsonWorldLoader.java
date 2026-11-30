@@ -37,6 +37,9 @@ public class JsonWorldLoader {
     // Преобразует данные DTO в объекты игровой модели
     public GameState createState(WorldDto world) {
 
+        // Проверяем все ссылки перед созданием игрового мира
+        new WorldValidator().validate(world);
+
         Map<String, Room> rooms = new LinkedHashMap<>();
         Map<String, Item> items = new LinkedHashMap<>();
 
