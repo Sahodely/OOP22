@@ -9,11 +9,21 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.*;
 
+/**
+ * Выполняет загрузку игрового мира из JSON-файла
+ * и преобразование данных в объекты игровой модели.
+ */
 public class JsonWorldLoader {
 
     private final ObjectMapper mapper = new ObjectMapper();
 
-    // Читает JSON-файл и преобразует его в объект WorldDto
+    /**
+     * Читает описание игрового мира из JSON-файла.
+     *
+     * @param path путь к JSON-файлу
+     * @return описание игрового мира
+     * @throws WorldLoadException при ошибке чтения файла
+     */
     public WorldDto readWorld(Path path) {
 
         try {
@@ -29,12 +39,24 @@ public class JsonWorldLoader {
         }
     }
 
-    // Загружает полноценное состояние игрового мира
+    /**
+     * Загружает игровой мир из JSON-файла.
+     *
+     * @param path путь к JSON-файлу
+     * @return начальное состояние игры
+     * @throws WorldLoadException при неправильном описании мира
+     */
     public GameState load(Path path) {
         return createState(readWorld(path));
     }
 
-    // Преобразует данные DTO в объекты игровой модели
+    /**
+     * Проверяет описание мира и создаёт игровое состояние.
+     *
+     * @param world описание игрового мира
+     * @return созданное состояние игры
+     * @throws WorldLoadException при нарушении целостности данных
+     */
     public GameState createState(WorldDto world) {
 
         // Проверяем все ссылки перед созданием игрового мира

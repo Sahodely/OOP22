@@ -5,6 +5,7 @@ import ru.oop.textworld.exception.GameException;
 import ru.oop.textworld.loader.JsonWorldLoader;
 import ru.oop.textworld.service.GameSaveService;
 import ru.oop.textworld.service.GameSession;
+import ru.oop.textworld.service.ReplayService;
 
 import java.nio.file.Path;
 import java.util.List;
@@ -15,16 +16,25 @@ import java.util.Scanner;
  */
 public class Main {
 
+    /**
+     * Запускает игру и обрабатывает команды пользователя.
+     *
+     * @param args аргументы командной строки
+     */
     public static void main(String[] args) {
 
         JsonWorldLoader loader = new JsonWorldLoader();
 
         GameSaveService saveService = new GameSaveService();
 
+        ReplayService replayService = new ReplayService();
+
         Path worldPath =
                 Path.of("src/main/resources/world.json");
 
         Path savePath = Path.of("save.json");
+
+        Path replayPath = Path.of("walkthrough.json");
 
         GameSession session;
 
@@ -78,7 +88,7 @@ public class Main {
                         continue;
                     }
 
-                    // Восстанавливаем сохранённое прохождение
+                    // Загружаем сохранённое прохождение
                     if (input.equalsIgnoreCase("load")) {
 
                         session = saveService.load(savePath);
@@ -102,12 +112,62 @@ public class Main {
                         continue;
                     }
 
+                    // Записываем последовательность команд в файл
+                    if (input.equalsIgnoreCase("record")) {
+
+                        replayService.record(
+                                session,
+                                replayPath
+                        );
+
+                        System.out.println(
+                                "Прохождение записано."
+                        );
+
+                        continue;
+                    }
+
+                    // Воспроизводим записанное прохождение
+                    if (input.equalsIgnoreCase("replay")) {
+
+                        session = replayService.replay(
+                                session.getWorld(),
+                                replayPath
+                        );
+
+                        System.out.println(
+                                "Прохождение воспроизведено."
+                        );
+
+                        System.out.println(
+                                "Выполнено команд: "
+                                        + session.getCommands().size()
+                        );
+
+                        System.out.println(
+                                "Текущая комната: "
+                                        + session.getState()
+                                        .getCurrentRoom()
+                                        .getName()
+                        );
+
+                        if (session.getState().isVictory()) {
+
+                            System.out.println(
+                                    "========== ПОБЕДА =========="
+                            );
+                        }
+
+                        continue;
+                    }
+
                     // Выполняем обычную игровую команду
                     List<GameEvent> events =
                             session.execute(input);
 
                     // Выводим произошедшие игровые события
                     for (GameEvent event : events) {
+
                         System.out.println(event.message());
                     }
 
@@ -119,7 +179,8 @@ public class Main {
                         );
 
                         System.out.println(
-                                "Введите save, load или quit."
+                                "Введите save, load, record, "
+                                        + "replay или quit."
                         );
                     }
 
@@ -151,6 +212,8 @@ public class Main {
         System.out.println("undo");
         System.out.println("save");
         System.out.println("load");
+        System.out.println("record");
+        System.out.println("replay");
         System.out.println("quit");
 
         System.out.println();

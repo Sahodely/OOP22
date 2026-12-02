@@ -34,3 +34,6 @@ build/
 
 # Game saves
 /save.json
+
+# Recorded walkthroughs
+/walkthrough.json

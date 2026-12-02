@@ -1,0 +1,10 @@
+[
+  "look",
+  "take old_key",
+  "inventory",
+  "use old_key north",
+  "go north",
+  "go east",
+  "look",
+  "take artifact"
+]
